@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="error">Error {{ e.code }} {{ e.name }}</h2>
+<p>{{ request.method }} {{ request.path }}</p>
+<p>{{ e.description }}</p>
+<a href="/">Back</a>
+{% endblock %}

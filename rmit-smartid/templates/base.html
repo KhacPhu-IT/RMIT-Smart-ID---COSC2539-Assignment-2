@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Smart ID Portal</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a href="/">Home</a> |
+  {% if user %}
+    Logged in as {{ user[0] }} ({{ user[1] }})
+    <form method="post" action="/logout" class="inline"><button>Logout</button></form>
+  {% else %}
+    Not logged in
+  {% endif %}
+  |
+  {% if secure %}<b class="secure">SECURE MODE</b>{% else %}<b class="vuln">VULNERABLE MODE</b>{% endif %}
+  <hr>
+
+  {% block content %}{% endblock %}
+
+  <hr>
+  <small>COSC2539 Assignment 2 - fake data only</small>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Security Desk - Lost Card Reports</h2>
+<ul>{% block reports %}{% endblock %}</ul>
+{% if not rows %}<p>No reports.</p>{% endif %}
+<a href="/">Back</a>
+{% endblock %}

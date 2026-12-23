@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Report Lost Card</h2>
+<p>Student: {{ sno }}</p>
+<p>Card status: <b class="{{ 'ok' if status == 'valid' else 'error' }}">{{ status }}</b></p>
+<form method="post" action="/cards/report-lost">
+  {% if token %}<input type="hidden" name="csrf_token" value="{{ token }}">{% endif %}
+  <button>Report lost</button>
+</form>
+<p>CSRF token: {% if token %}{{ token }}{% else %}none{% endif %}</p>
+<a href="/">Back</a>
+{% endblock %}

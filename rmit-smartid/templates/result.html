@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Result</h2>
+<p>{{ request.method }} {{ path }} - HTTP {{ status }}</p>
+
+{% if data.error %}
+  <p class="error"><b>Error: {{ data.error }}</b></p>
+{% endif %}
+
+{% if data.results is defined %}
+  <p>{{ data.results|length }} rows</p>
+  {% if data.results %}
+  <table>
+    <tr><th>student_no</th><th>name</th><th>program</th><th>status</th></tr>
+    {% for r in data.results %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}
+  </table>
+  {% endif %}
+
+{% elif data.output is defined %}
+  <p>Output:</p>
+  <pre>{{ data.output }}</pre>
+
+{% elif data.file is defined %}
+  <p>File:</p>
+  <pre>{{ data.file }}</pre>
+
+{% elif data.token is defined %}
+  <p>QR token:</p>
+  <pre>{{ data.token }}</pre>
+  {% if data.expires_in %}<p>Expires in {{ data.expires_in }} seconds</p>{% endif %}
+  <form method="post" action="/gate/verify"><input type="hidden" name="token" value="{{ data.token }}">
+    <button>Scan at gate</button></form>
+
+{% elif data.entry is defined %}
+  {% if data.entry %}
+    <h1 class="ok">ENTRY OK - {{ data.name }}</h1>
+  {% else %}
+    <h1 class="error">ENTRY DENIED - {{ data.reason }}</h1>
+  {% endif %}
+  {% if token %}
+  <form method="post" action="/gate/verify"><input type="hidden" name="token" value="{{ token }}">
+    <button>Scan again</button></form>
+  {% endif %}
+
+{% elif data.ok %}
+  <p class="ok"><b>{% if data.role %}Login OK, role = {{ data.role }}{% elif data.message %}{{ data.message }}{% else %}OK{% endif %}</b></p>
+{% endif %}
+
+<p>JSON:</p>
+<pre>{{ data|tojson }}</pre>
+<a href="/">Back</a>
+{% endblock %}
