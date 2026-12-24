@@ -1,0 +1,25 @@
+body {
+  font-family: "Times New Roman", serif;
+  margin: 20px;
+}
+
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+  padding: 4px;
+}
+
+.inline { display: inline; }
+.vuln { color: red; }
+.secure { color: green; }
+.error { color: red; }
+.ok { color: green; }
+
+.payload { width: 400px; }
+
+pre {
+  background-color: #eeeeee;
+  padding: 5px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
