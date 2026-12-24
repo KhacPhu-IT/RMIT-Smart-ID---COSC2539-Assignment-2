@@ -1,0 +1,11 @@
+attack,Tests,Vulnerable,Secure
+SQL injection,5,5,0
+Stored XSS,4,4,0
+Command injection,6,6,0
+Path traversal / IDOR,5,5,0
+QR replay,2,2,0
+Credential stuffing,2,2,0
+MFA bypass,1,1,0
+Mass assignment,2,2,0
+CSRF,2,2,0
+Total,29,29,0

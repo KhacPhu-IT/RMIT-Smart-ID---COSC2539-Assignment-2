@@ -1,0 +1,24 @@
+attack,payload,mode,note
+Legitimate use,guard searches 'Le Hoang Bao',vulnerable,"HTTP 200, 1 rows"
+Legitimate use,guard searches 'Le Hoang Bao',secure,"HTTP 200, 1 rows"
+Legitimate use,session cookie flags,vulnerable,no HttpOnly
+Legitimate use,session cookie flags,secure,HttpOnly
+Legitimate use,print card s3999001,vulnerable,"HTTP 200, OK"
+Legitimate use,print card s3999001,secure,"HTTP 200, OK"
+Legitimate use,own card photo,vulnerable,HTTP 200
+Legitimate use,own card photo,secure,HTTP 200
+A1 baseline,forged QR (student number edited),vulnerable,entry=False (bad signature)
+A1 baseline,cancelled student's QR,vulnerable,entry=False (card not valid)
+Legitimate use,fresh QR at the gate,vulnerable,entry=True
+A1 baseline,forged QR (student number edited),secure,entry=False (bad signature)
+A1 baseline,cancelled student's QR,secure,entry=False (card not valid)
+Legitimate use,fresh QR at the gate,secure,entry=True
+Legitimate use,le_bao: password + authenticator code,vulnerable,HTTP 200
+Legitimate use,le_bao: password + authenticator code,secure,HTTP 200
+Legitimate use,student changes own name,vulnerable,"HTTP 200, name now Anh Tran"
+Legitimate use,student changes own name,secure,"HTTP 200, name now Anh Tran"
+Legitimate use,student reports own card lost via the form,vulnerable,"HTTP 200, card cancelled"
+Legitimate use,student reports own card lost via the form,secure,"HTTP 200, card cancelled"
+Audit log,verify untouched log,secure,intact=True
+Audit log,edit line 2 (change user),secure,"intact=False, tampering detected at line 2"
+Audit log,delete line 3,secure,"intact=False, tampering detected at line 3"
